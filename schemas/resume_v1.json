@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/resume_v1.json",
+  "title": "Resume Master Schema v1",
+  "type": "object",
+  "required": ["candidate", "experiences", "achievements"],
+  "properties": {
+    "io": {
+      "type": "object",
+      "description": "Supported source and export formats for JD/CV tailoring pipeline.",
+      "properties": {
+        "accepted_input_formats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["pdf", "docx", "md", "txt", "json"]
+          },
+          "minItems": 1,
+          "default": ["pdf", "docx", "md", "txt", "json"]
+        },
+        "default_output_formats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["pdf", "docx", "md", "json"]
+          },
+          "minItems": 1,
+          "default": ["pdf", "docx"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "candidate": {
+      "type": "object",
+      "required": ["name_zh", "name_en", "target_role"],
+      "properties": {
+        "name_zh": { "type": "string" },
+        "name_en": { "type": "string" },
+        "target_role": { "type": "string" }
+      }
+    },
+    "experiences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "exp_id",
+          "company",
+          "role",
+          "start_date",
+          "end_date",
+          "employment_type"
+        ],
+        "properties": {
+          "exp_id": { "type": "string" },
+          "company": { "type": "string" },
+          "role": { "type": "string" },
+          "start_date": { "type": "string", "format": "date" },
+          "end_date": { "type": ["string", "null"], "format": "date" },
+          "employment_type": {
+            "type": "string",
+            "enum": ["full_time", "part_time", "intern", "contract"]
+          },
+          "scope": { "type": "string" }
+        }
+      }
+    },
+    "achievements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "achievement_id",
+          "exp_id",
+          "text_zh",
+          "text_en",
+          "metrics",
+          "role_scope",
+          "jd_tags"
+        ],
+        "properties": {
+          "achievement_id": { "type": "string" },
+          "exp_id": { "type": "string" },
+          "text_zh": { "type": "string", "maxLength": 120 },
+          "text_en": { "type": "string", "maxLength": 220 },
+          "metrics": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "role_scope": {
+            "type": "string",
+            "enum": ["owner", "lead", "ic", "cross_functional"]
+          },
+          "jd_tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "line_budget": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 2
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "max_pages": { "type": "integer", "const": 1 },
+        "timeline_overlap_allowed": { "type": "boolean", "const": false },
+        "max_lines_per_requirement": { "type": "integer", "const": 3 },
+        "prefer_two_lines": { "type": "boolean", "const": true }
+      }
+    }
+  }
+}
